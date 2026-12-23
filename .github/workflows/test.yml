@@ -1,0 +1,32 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_ASK: 1
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      - name: Find Homebrew on Linux
+        if: runner.os == 'Linux'
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+
+      - name: Install it like a user
+        run: brew install serrss/tap/hls-analyzer
+
+      - name: Test it
+        run: |
+          brew test serrss/tap/hls-analyzer
+          brew audit --strict serrss/tap/hls-analyzer
+          hls-analyzer --version
