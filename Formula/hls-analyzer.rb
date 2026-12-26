@@ -1,8 +1,8 @@
 class HlsAnalyzer < Formula
   desc "Check HLS video streams against the specification"
   homepage "https://hls-ai-analyzer.com"
-  url "https://github.com/serrss/hls-ai-analyzer/releases/download/v1.5.0/hls-analyzer.jar"
-  sha256 "4d7dcfc3cf8398671a6f50f172157b57f2609dafadc570752b32e98f7c277e27"
+  url "https://github.com/serrss/hls-ai-analyzer/releases/download/v1.6.0/hls-analyzer.jar"
+  sha256 "18692360835c4f1ad52fb73a707df014afa8d97b1ec2398fa0b2d2886a7b4e68"
   license "Apache-2.0"
 
   livecheck do
